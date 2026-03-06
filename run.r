@@ -2,10 +2,10 @@
 source("R/UnsupervisedAnalysis_Functions.R")
 
 # Load your clustered data
-US <- LoadFromCSVs("MyData/processed_labels_pose_preictal", sep = ",")
+US <- LoadFromCSVs("MyData/reduced_files", sep = ",")
 
 # Load and attach metadata
-meta <- read.table("MyData/ictal_preictal_metadata.csv", sep = ",", header = TRUE)
+meta <- read.table("MyData/ictal_preictal_metadata_reduced.csv", sep = ",", header = TRUE)
 rownames(meta) <- meta$processed_filename  # replace 'filename' with your actual column name
 US <- AddMetaData(US, meta)
 

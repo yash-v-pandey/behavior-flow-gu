@@ -1,3 +1,4 @@
 {
-    "rdsViewer.rPath": ""
+    "rdsViewer.rPath": "",
+    "r.lsp.promptToInstall": false
 }

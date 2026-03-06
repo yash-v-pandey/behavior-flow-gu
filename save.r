@@ -4,13 +4,19 @@ library(ggplot2)
 # ---- CHANGE THESE ----
 input_file <- "MyData/rds/US_MyData_preictal.rds"
 output_file <- "umap_plot_preictal_raw.png"
-colorby <- "State"
+colorby <- "ictal"
 group_labels <- c("0" = "Preictal", "1" = "Ictal")
 group_colors <- c("Non-Preictal" = "#E69F00", "Ictal" = "#56B4E9")
 # -----------------------
 
 gc()
 US <- readRDS(input_file)
+
+# Add metadata to US object
+metadata <- read.csv("MyData/ictal_preictal_metadata.csv")
+rownames(metadata) <- metadata$processed_filename
+metadata$processed_filename <- NULL
+US <- AddMetaData(US, metadata)
 
 # Generate the UMAP embedding via Plot2DEmbedding
 p <- Plot2DEmbedding(US, transitionmatrices = "B.SOiD.labels", method = "umap", colorby = colorby)
