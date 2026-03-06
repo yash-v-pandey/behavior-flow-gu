@@ -1,9 +1,12 @@
 ---
 title: "README"
 author: "Lukas von Ziegler"
-date: '2023-08-29'
-output: 
+date: "2023-08-29"
+output:
   html_document:
+    toc: true
+  pdf_document:
+  
     toc: true
 ---
 

@@ -400,7 +400,13 @@ AddTransitionMatrixData <- function(us, labels = NULL){
       lab <- us$files[[i]]$data[[label]]
 
       transvector <- na.omit(lab[lab[2:length(lab)] != lab[1:(length(lab)-1)]])
-      transmatrix <- table(transvector[1:(length(transvector)-1)],transvector[2:length(transvector)])
+
+      if(length(transvector) < 2){
+        warning(sprintf("File '%s', label '%s': transvector has only %d elements after filtering, using zero matrix", i, label, length(transvector)))
+        transmatrix <- matrix(0, nrow = length(lev), ncol = length(lev), dimnames = list(lev, lev))
+      } else {
+        transmatrix <- table(transvector[1:(length(transvector)-1)],transvector[2:length(transvector)])
+      }
       for(j in lev){
         if(!(j %in% rownames(transmatrix))){
           transmatrix <- rbind(transmatrix, rep(0,ncol(transmatrix)))
@@ -1152,7 +1158,7 @@ TwoGroupAnalysis <- function(us,group, name = NULL, n_bootstraps = 1000, lab = N
         test <- t.test(a,b)
         nline <- data.frame(i, t.test(a,b)$p.value, mean(a), mean(b), mean(a) / mean(b))
       }, error = function(e){
-        nline <- data.frame(i, NA, mean(a), mean(b), mean(a) / mean(b))
+        nline <<- data.frame(i, NA, mean(a), mean(b), mean(a) / mean(b))
       })
       names(nline) <- c("name","p",unique(group)[1], unique(group)[2], "FC")
       res <- rbind(res,nline)

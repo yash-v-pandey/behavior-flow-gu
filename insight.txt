@@ -1,0 +1,19 @@
+Sex (percentile = 99): The observed distance (23.44) is larger than 99%   of the bootstrapped distances (where group labels were randomly
+  shuffled). This means the sex groups have transition patterns that are  
+  significantly different — the difference is real and not explainable by
+  chance.                                                                 
+
+  Fatal (percentile ~2): The observed distance (27.87) is larger than only
+   ~2% of the bootstrapped distances. This means the fatal groups'        
+  transition patterns are not significantly different — random shuffling  
+  of labels produces a bigger "difference" almost every time.
+
+  The counterintuitive part: Fatal has a larger raw distance number (27.87
+   > 23.44), but that doesn't matter. What matters is whether the distance
+   is unusual relative to that dataset's null distribution. The Fatal     
+  dataset's bootstrap distances were mostly 28-36, so 27.87 is actually   
+  below average for random chance. The Sex dataset's bootstrap distances  
+  were mostly 19-22, so 23.44 is above what chance produces.
+
+  Bottom line: Sex genuinely predicts different behavioral transition     
+  patterns. Fatal does not.

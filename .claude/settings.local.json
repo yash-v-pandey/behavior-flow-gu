@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(Rscript:*)",
+      "Bash(git config:*)",
+      "Bash(gh repo:*)",
+      "Bash(where gh:*)"
+    ]
+  }
+}
